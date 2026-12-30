@@ -1196,16 +1196,6 @@ function wikiImg(title){
   }
   return wikiCache[title];
 }
-async function getOLCover(title,author){
-  try{
-    const q=new URLSearchParams({title,author,limit:5,fields:'cover_i,title'});
-    const r=await fetch(`https://openlibrary.org/search.json?${q}`);
-    if(!r.ok) return null;
-    const d=await r.json();
-    const doc=(d.docs||[]).find(x=>x.cover_i);
-    return doc?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:null;
-  }catch(e){return null;}
-}
 const nearScreen='IntersectionObserver' in window?new IntersectionObserver((entries,obs)=>{
   entries.forEach(en=>{
     if(!en.isIntersecting) return;
@@ -1575,7 +1565,7 @@ const BOOKS_F=[
   {t:"The Man with the Golden Gun",y:1965,a:"Ian Fleming",wiki:"The_Man_with_the_Golden_Gun_(novel)"},
   {t:"Octopussy and The Living Daylights",y:1966,a:"Ian Fleming",wiki:"Octopussy_and_The_Living_Daylights"},
 ];
-// Later novels, novelisations and spin-offs, by first UK publication. wiki = article whose cover has been checked
+// Later novels, novelisations and spin-offs, by first UK publication. wiki = article whose cover has been checked, cover = Open Library cover number
 const BOOKS_C=[
   {t:"Colonel Sun",y:1968,a:"Kingsley Amis",wiki:"Colonel_Sun"},
   {t:"James Bond: The Authorised Biography",y:1973,a:"John Pearson",wiki:"James_Bond:_The_Authorised_Biography_of_007"},
@@ -1589,36 +1579,36 @@ const BOOKS_C=[
   {t:"No Deals, Mr. Bond",y:1987,a:"John Gardner",wiki:"No_Deals,_Mr._Bond"},
   {t:"Scorpius",y:1988,a:"John Gardner",wiki:"Scorpius_(novel)"},
   {t:"Win, Lose or Die",y:1989,a:"John Gardner",wiki:"Win,_Lose_or_Die"},
-  {t:"Licence to Kill",y:1989,a:"John Gardner"},
+  {t:"Licence to Kill",y:1989,a:"John Gardner",cover:11670849},
   {t:"Brokenclaw",y:1990,a:"John Gardner",wiki:"Brokenclaw"},
   {t:"The Man from Barbarossa",y:1991,a:"John Gardner",wiki:"The_Man_from_Barbarossa"},
   {t:"Death Is Forever",y:1992,a:"John Gardner",wiki:"Death_Is_Forever"},
   {t:"Never Send Flowers",y:1993,a:"John Gardner",wiki:"Never_Send_Flowers"},
   {t:"SeaFire",y:1994,a:"John Gardner",wiki:"SeaFire"},
-  {t:"GoldenEye",y:1995,a:"John Gardner"},
+  {t:"GoldenEye",y:1995,a:"John Gardner",cover:1407532},
   {t:"Cold",y:1996,a:"John Gardner",wiki:"COLD_(novel)"},
   {t:"Zero Minus Ten",y:1997,a:"Raymond Benson",wiki:"Zero_Minus_Ten"},
-  {t:"Tomorrow Never Dies",y:1997,a:"Raymond Benson"},
+  {t:"Tomorrow Never Dies",y:1997,a:"Raymond Benson",cover:823728},
   {t:"The Facts of Death",y:1998,a:"Raymond Benson",wiki:"The_Facts_of_Death"},
   {t:"High Time to Kill",y:1999,a:"Raymond Benson",wiki:"High_Time_to_Kill"},
-  {t:"The World Is Not Enough",y:1999,a:"Raymond Benson"},
+  {t:"The World Is Not Enough",y:1999,a:"Raymond Benson",cover:271590},
   {t:"DoubleShot",y:2000,a:"Raymond Benson",wiki:"DoubleShot"},
   {t:"Never Dream of Dying",y:2001,a:"Raymond Benson",wiki:"Never_Dream_of_Dying"},
   {t:"The Man with the Red Tattoo",y:2002,a:"Raymond Benson",wiki:"The_Man_with_the_Red_Tattoo"},
-  {t:"Die Another Day",y:2002,a:"Raymond Benson"},
-  {t:"The Moneypenny Diaries: Guardian Angel",y:2005,a:"Samantha Weinberg"},
-  {t:"The Moneypenny Diaries: Secret Servant",y:2006,a:"Samantha Weinberg"},
-  {t:"The Moneypenny Diaries: Final Fling",y:2008,a:"Samantha Weinberg"},
+  {t:"Die Another Day",y:2002,a:"Raymond Benson",cover:272434},
+  {t:"The Moneypenny Diaries: Guardian Angel",y:2005,a:"Samantha Weinberg",cover:4679629},
+  {t:"The Moneypenny Diaries: Secret Servant",y:2006,a:"Samantha Weinberg",cover:10587982},
+  {t:"The Moneypenny Diaries: Final Fling",y:2008,a:"Samantha Weinberg",cover:10587983},
   {t:"Devil May Care",y:2008,a:"Sebastian Faulks",wiki:"Devil_May_Care_(Faulks_novel)"},
   {t:"Carte Blanche",y:2011,a:"Jeffery Deaver",wiki:"Carte_Blanche_(novel)"},
   {t:"Solo",y:2013,a:"William Boyd",wiki:"Solo_(Boyd_novel)"},
   {t:"Trigger Mortis",y:2015,a:"Anthony Horowitz",wiki:"Trigger_Mortis"},
   {t:"Forever and a Day",y:2018,a:"Anthony Horowitz",wiki:"Forever_and_a_Day_(novel)"},
-  {t:"With a Mind to Kill",y:2022,a:"Anthony Horowitz"},
-  {t:"Double or Nothing",y:2022,a:"Kim Sherwood"},
-  {t:"On His Majesty's Secret Service",y:2023,a:"Charlie Higson"},
-  {t:"A Spy Like Me",y:2024,a:"Kim Sherwood"},
-  {t:"The Hook and the Eye",y:2025,a:"Raymond Benson"},
+  {t:"With a Mind to Kill",y:2022,a:"Anthony Horowitz",cover:12780403},
+  {t:"Double or Nothing",y:2022,a:"Kim Sherwood",cover:13246943},
+  {t:"On His Majesty's Secret Service",y:2023,a:"Charlie Higson",cover:15112516},
+  {t:"A Spy Like Me",y:2024,a:"Kim Sherwood",cover:15112174},
+  {t:"The Hook and the Eye",y:2025,a:"Raymond Benson",cover:15112231},
   {t:"Quantum of Menace",y:2025,a:"Vaseem Khan"},
   {t:"Hurricane Room",y:2026,a:"Kim Sherwood"},
   {t:"King Zero",y:2026,a:"Charlie Higson"},
@@ -2000,59 +1990,59 @@ const MUSIC=[
    yt:"https://www.youtube.com/watch?v=k-CrNUmDCUs",
    sp:"https://open.spotify.com/track/3Tp3nTswQmMzmQRqZu4iM2",awards:""},
   {n:8,s:"Live and Let Die",a:"Paul McCartney & Wings",f:"Live and Let Die (1973)",
-   yt:"https://www.youtube.com/watch?v=4A0VDMjlr5c",
+   yt:"https://www.youtube.com/watch?v=1PLAU_PXboc",
    sp:"https://open.spotify.com/track/2TEW9YkQDKRHUxCHbEn0Gk",awards:"Oscar nominated"},
   {n:9,s:"The Man with the Golden Gun",a:"Lulu",f:"The Man with the Golden Gun (1974)",
-   yt:"https://www.youtube.com/watch?v=QqSCCYK2RBw",
+   yt:"https://www.youtube.com/watch?v=glPxnl45dcI",
    sp:"https://open.spotify.com/track/2wBWVKsv9VIbvlPdJtQbz7",awards:""},
   {n:10,s:"Nobody Does It Better",a:"Carly Simon",f:"The Spy Who Loved Me (1977)",
-   yt:"https://www.youtube.com/watch?v=Nz5RijHcaFk",
+   yt:"https://www.youtube.com/watch?v=uWWwKDttHnM",
    sp:"https://open.spotify.com/track/1CfmUSOJBrZwq5iOlTX548",awards:"Oscar nominated"},
   {n:11,s:"Moonraker",a:"Shirley Bassey",f:"Moonraker (1979)",
-   yt:"https://www.youtube.com/watch?v=3gDboKGn-Sw",
+   yt:"https://www.youtube.com/watch?v=qhul_oCDKTM",
    sp:"https://open.spotify.com/track/0XCszZIzEncBpgAMkKoDB2",awards:""},
   {n:12,s:"For Your Eyes Only",a:"Sheena Easton",f:"For Your Eyes Only (1981)",
-   yt:"https://www.youtube.com/watch?v=FrBdKlgYuBM",
+   yt:"https://www.youtube.com/watch?v=LTfRZQqp7oM",
    sp:"https://open.spotify.com/track/6eI11lzR4AyJkIB5UNhQQb",awards:"Oscar nominated"},
   {n:13,s:"All Time High",a:"Rita Coolidge",f:"Octopussy (1983)",
-   yt:"https://www.youtube.com/watch?v=xPhzBQCREzA",
+   yt:"https://www.youtube.com/watch?v=EkDacXualvY",
    sp:"https://open.spotify.com/track/1cFWJRuAufyHeyfPliPHPD",awards:""},
   {n:14,s:"A View to a Kill",a:"Duran Duran",f:"A View to a Kill (1985)",
-   yt:"https://www.youtube.com/watch?v=7P6OlTfdAik",
+   yt:"https://www.youtube.com/watch?v=a3pQDMi4W-g",
    sp:"https://open.spotify.com/track/2FbkxLsDnOOJUsp61T8MiA",awards:"US number one · Golden Globe nominated"},
   {n:15,s:"The Living Daylights",a:"a-ha",f:"The Living Daylights (1987)",
-   yt:"https://www.youtube.com/watch?v=GGOHxFfMbkA",
+   yt:"https://www.youtube.com/watch?v=z61NEfYK0fc",
    sp:"https://open.spotify.com/track/75R2Yxuar6gM590OCbYJHn",awards:""},
   {n:16,s:"Licence to Kill",a:"Gladys Knight",f:"Licence to Kill (1989)",
-   yt:"https://www.youtube.com/watch?v=O3VKhO8kRLM",
+   yt:"https://www.youtube.com/watch?v=gaaXjHCNthI",
    sp:"https://open.spotify.com/track/7q8UfNXNmNRYzqYmdm9Tyc",awards:""},
   {n:17,s:"GoldenEye",a:"Tina Turner",f:"GoldenEye (1995)",
-   yt:"https://www.youtube.com/watch?v=4Eo9EMKK5ks",
+   yt:"https://www.youtube.com/results?search_query=Tina+Turner+GoldenEye",
    sp:"https://open.spotify.com/track/528QhCT2v3HgD71RmrSUNW",awards:""},
   {n:18,s:"Tomorrow Never Dies",a:"Sheryl Crow",f:"Tomorrow Never Dies (1997)",
-   yt:"https://www.youtube.com/watch?v=bfJkNBNFBaQ",
+   yt:"https://www.youtube.com/watch?v=rwDUWnOVf0c",
    sp:"https://open.spotify.com/track/3peBSjcjaouspgb68WK2sk",awards:""},
   {n:19,s:"The World Is Not Enough",a:"Garbage",f:"The World Is Not Enough (1999)",
-   yt:"https://www.youtube.com/watch?v=q3KiKbsO2JQ",
+   yt:"https://www.youtube.com/watch?v=JBrz-5ai1mo",
    sp:"https://open.spotify.com/track/0wnIPcs7V0XMwtcg0yjKpg",awards:""},
   {n:20,s:"Die Another Day",a:"Madonna",f:"Die Another Day (2002)",
-   yt:"https://www.youtube.com/watch?v=2PH_7lNORMk",
+   yt:"https://www.youtube.com/watch?v=VlbaJA7aO9M",
    sp:"https://open.spotify.com/track/2Dfe2FIfmB0y0M99aZyexu",awards:""},
   {n:21,s:"You Know My Name",a:"Chris Cornell",f:"Casino Royale (2006)",
-   yt:"https://www.youtube.com/watch?v=c7SKU4RFALI",
+   yt:"https://www.youtube.com/watch?v=HlQsC-o2y5c",
    sp:"https://open.spotify.com/track/0nyVD16l62PwecjiiQcfpB",awards:""},
   {n:22,s:"Another Way to Die",a:"Jack White & Alicia Keys",f:"Quantum of Solace (2008)",
-   yt:"https://www.youtube.com/watch?v=htSWfPFKtRs",
+   yt:"https://www.youtube.com/watch?v=hM5UJvnbbuY",
    sp:"https://open.spotify.com/track/5UnqU47OSB8LBahj0jtjrR",awards:""},
   {n:23,s:"Skyfall",a:"Adele",f:"Skyfall (2012)",
    yt:"https://www.youtube.com/watch?v=DeumyOzKqgI",
    sp:"https://open.spotify.com/track/1gL3uxdq2NRLNLHtvai0kQ",awards:"🏆 Academy Award · Golden Globe · Grammy Award"},
   {n:24,s:"Writing's on the Wall",a:"Sam Smith",f:"Spectre (2015)",
-   yt:"https://www.youtube.com/watch?v=y-IHiCpSFoU",
+   yt:"https://www.youtube.com/watch?v=8jzDnsjYv9A",
    sp:"https://open.spotify.com/track/1PWnAEQcbwQwK759otUbta",awards:"🏆 Academy Award · Golden Globe"},
   {n:25,s:"No Time to Die",a:"Billie Eilish",f:"No Time to Die (2021)",
    yt:"https://www.youtube.com/watch?v=BboMpayJomw",
-   sp:"https://open.spotify.com/track/7n9Jb5IjRTKxMOJHSEqmqo",awards:"🏆 Academy Award · Golden Globe · Grammy Award"},
+   sp:"https://open.spotify.com/track/73SpzrcaHk0RQPFP73vqVR",awards:"🏆 Academy Award · Golden Globe · Grammy Award"},
 ];
 
 // ═══ TIMELINES ═══
@@ -2221,7 +2211,7 @@ function renderBooks(){
       </div>
       <div class="book-meta-strip"><div class="book-name">${b.t}</div><div class="book-byline">${b.a} · ${b.y}</div></div>`;
     const known=b.wiki&&WIKI_THUMBS[b.wiki];
-    loadImg(card.querySelector('img'),card.querySelector('.book-ph'),[...(known?[UPLOAD+known]:[]),()=>getOLCover(b.ol||b.t,b.a)]);
+    loadImg(card.querySelector('img'),card.querySelector('.book-ph'),[known?UPLOAD+known:'',b.cover?`https://covers.openlibrary.org/b/id/${b.cover}-M.jpg`:'']);
     return card;
   };
   [['fleming',BOOKS_F,'n-f'],['continuation',BOOKS_C,'n-c'],['youngbond',BOOKS_YB,'n-y']].forEach(([id,list,n])=>{
