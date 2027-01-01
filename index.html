@@ -100,6 +100,9 @@ section:not(#hero){padding:90px 48px;scroll-margin-top:60px}
 /* CSS poster art — always visible as base layer */
 .film-poster-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 18px 18px;z-index:1;background:linear-gradient(165deg,#17130a 0%,#0B0B0C 62%);overflow:hidden;text-align:left}
 .film-poster-art::after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,168,76,.28);pointer-events:none}
+/* Wide posters show in full, framed by the title card */
+.film-poster-wrap.is-wide .film-poster-img{object-fit:contain;object-position:center}
+.is-wide .fpa-title,.is-wide .fpa-rule,.is-wide .fpa-big{display:none}
 .fpa-big{position:absolute;right:-6px;top:50%;transform:translateY(-62%);font-family:'Playfair Display',serif;font-weight:900;font-size:150px;line-height:1;letter-spacing:-8px;color:rgba(201,168,76,.13);pointer-events:none}
 .fpa-top{display:flex;align-items:center;justify-content:space-between;position:relative}
 .fpa-mark{width:34px;height:34px;display:block}
@@ -1232,7 +1235,7 @@ function loadImg(img,ph,sources){
     if(s===undefined){img.remove();return;}
     const url=typeof s==='function'?await s():s;
     if(!url) return next();
-    img.onload=()=>{img.classList.add('loaded');if(ph)ph.classList.add('hidden');};
+    img.onload=()=>{img.parentElement.classList.toggle('is-wide',img.naturalWidth>img.naturalHeight);img.classList.add('loaded');if(ph)ph.classList.add('hidden');};
     img.onerror=next;
     img.src=url;
   };
