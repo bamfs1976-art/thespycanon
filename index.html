@@ -98,15 +98,16 @@ section:not(#hero){padding:90px 48px;scroll-margin-top:60px}
 .film-poster-img.loaded{opacity:1}
 .film-card:hover .film-poster-img.loaded{transform:scale(1.04);transition:opacity .5s,transform .4s}
 /* CSS poster art — always visible as base layer */
-.film-poster-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 12px 14px;z-index:1}
-.film-poster-art .fpa-top{width:100%;text-align:center}
-.film-poster-art .fpa-007{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:5px;color:rgba(201,168,76,0.8);text-transform:uppercase;margin-bottom:6px}
-.film-poster-art .fpa-barrel{width:44px;height:44px;margin:0 auto 10px}
-.film-poster-art .fpa-title{font-family:'Playfair Display',serif;font-size:clamp(12px,3vw,17px);font-weight:900;color:#fff;line-height:1.15;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.film-poster-art .fpa-bottom{width:100%;text-align:center}
-.film-poster-art .fpa-year{font-family:'Oswald',sans-serif;font-size:11px;font-weight:400;letter-spacing:3px;color:rgba(201,168,76,0.8)}
-.film-poster-art .fpa-actor{font-family:'Oswald',sans-serif;font-size:11px;font-weight:300;letter-spacing:2px;color:rgba(245,240,232,0.68);text-transform:uppercase;margin-top:3px}
-.film-poster-art .fpa-rule{width:30px;height:1px;background:rgba(201,168,76,.3);margin:8px auto}
+.film-poster-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 18px 18px;z-index:1;background:linear-gradient(165deg,#17130a 0%,#0B0B0C 62%);overflow:hidden;text-align:left}
+.film-poster-art::after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,168,76,.28);pointer-events:none}
+.fpa-big{position:absolute;right:-6px;top:50%;transform:translateY(-62%);font-family:'Playfair Display',serif;font-weight:900;font-size:150px;line-height:1;letter-spacing:-8px;color:rgba(201,168,76,.13);pointer-events:none}
+.fpa-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.fpa-mark{width:34px;height:34px;display:block}
+.fpa-no{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.9)}
+.fpa-bottom{position:relative}
+.fpa-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1.08;color:var(--white);overflow-wrap:break-word}
+.fpa-rule{width:34px;height:2px;background:var(--gold);margin:12px 0 10px}
+.fpa-year{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.78)}
 .film-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;background:linear-gradient(135deg,#111,#1a1000);transition:opacity .4s}
 .film-ph.hidden{opacity:0;pointer-events:none}
 .film-ph::before{content:'007';position:absolute;font-family:'Oswald',sans-serif;font-size:72px;font-weight:900;color:rgba(201,168,76,.06);pointer-events:none}
@@ -2130,19 +2131,11 @@ const ERA_GRAD = {
   Craig:   ['#1a1a1a','#050508','#c9a84c'],
 };
 
-const BARREL_SVG = `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="22" cy="22" r="20" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
-  <circle cx="22" cy="22" r="7" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.6)" stroke-width="1"/>
-  <circle cx="22" cy="22" r="2.5" fill="rgba(201,168,76,0.8)"/>
-  <line x1="22" y1="2" x2="22" y2="14" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
-  <line x1="22" y1="30" x2="22" y2="42" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
-  <line x1="2" y1="22" x2="14" y2="22" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
-  <line x1="30" y1="22" x2="42" y2="22" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
-</svg>`;
+const CARD_MARK = `<svg class="fpa-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#F5F0E8" d="M72.03 75.67 77.89 35.98C80.3 20.84 92.94 16 104.45 19.66C111.17 21.87 116.05 24.24 121.6 23.76C127.16 23.27 131.54 20.09 137.78 16.74C148.49 11.14 161.77 13.71 166.77 28.2L179.43 66.28C201.97 68.04 223.15 75.51 237.25 87.34C203.04 101.53 166.33 108.47 129.3 111.71C92.26 114.95 54.91 114.49 18.75 106.46C30.58 92.36 50.14 81.32 72.03 75.67Z"/><path fill="#C9A84C" d="M116.88 242C93.65 217.84 62.05 208.54 21.16 208.54V141.63C37.89 132.33 54.61 130.48 71.34 133.26C76.92 162.07 91.79 184.38 116.88 199.25V242ZM133.61 242C156.84 217.84 188.44 208.54 229.34 208.54V141.63C212.61 132.33 195.88 130.48 179.15 133.26C173.57 162.07 158.7 184.38 133.61 199.25V242Z"/></svg>`;
 
 function renderFilms(){
   const g = document.getElementById('films-grid');
-  FILMS.forEach((f) => {
+  FILMS.forEach((f,i) => {
     const card = document.createElement('div');
     card.className = 'film-card';
     card.tabIndex = 0;
@@ -2157,15 +2150,12 @@ function renderFilms(){
     card.innerHTML = `
       <div class="film-poster-wrap" style="background:${grad}">
         <div class="film-poster-art">
-          <div class="fpa-top">
-            <div class="fpa-007">007</div>
-            <div class="fpa-barrel">${BARREL_SVG}</div>
-            <div class="fpa-title">${f.t}</div>
-          </div>
+          <div class="fpa-big" aria-hidden="true">${String(f.y).slice(2)}</div>
+          <div class="fpa-top">${CARD_MARK}<div class="fpa-no">Film ${i+1} of ${FILMS.length}</div></div>
           <div class="fpa-bottom">
-            <div class="fpa-rule" style="background:${accent}55"></div>
-            <div class="fpa-year">${f.y}</div>
-            <div class="fpa-actor">${f.b}</div>
+            <div class="fpa-title">${f.t}</div>
+            <div class="fpa-rule"></div>
+            <div class="fpa-year">${f.y} · ${f.b}</div>
           </div>
         </div>
         <img class="film-poster-img" alt="${f.t} film poster">
